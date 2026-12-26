@@ -12,6 +12,12 @@ var results: Array = []
 var owned := ["Astra", "Riven", "Mira"]
 var active_index := 0
 var ui := {}
+var character_sprites := {
+    "Astra": preload("res://assets/sprites/astra.svg"),
+    "Riven": preload("res://assets/sprites/riven.svg"),
+    "Mira": preload("res://assets/sprites/mira.svg"),
+    "Volt": preload("res://assets/sprites/volt.svg")
+}
 
 func _ready() -> void:
     gacha = GachaSystem.new()
@@ -87,7 +93,7 @@ func _draw() -> void:
     if show_card:
         var c := CharacterDB.get_character(owned[active_index])
         _draw_panel(Rect2(835,160,400,430), "CHARACTER CARD")
-        draw_circle(Vector2(1035,245), 62, c.color)
+        draw_texture_rect_region(character_sprites[owned[active_index]], Rect2(973,183,124,124), Rect2(0,0,96,96))
         draw_string(ThemeDB.fallback_font, Vector2(920,340), "%d★ %s" % [c.rarity,owned[active_index]], HORIZONTAL_ALIGNMENT_LEFT,-1,26,c.color)
         draw_string(ThemeDB.fallback_font, Vector2(920,370), c.role, HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#b7c8e3"))
         draw_string(ThemeDB.fallback_font, Vector2(865,410), c.story, HORIZONTAL_ALIGNMENT_LEFT,340,15,Color("#e0e8f5"))

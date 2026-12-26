@@ -14,6 +14,13 @@ var skill_flash := 0.0
 var time := 0.0
 var spawn_timer := 0.0
 var rng := RandomNumberGenerator.new()
+var character_sprites := {
+    "Astra": preload("res://assets/sprites/astra.svg"),
+    "Riven": preload("res://assets/sprites/riven.svg"),
+    "Mira": preload("res://assets/sprites/mira.svg"),
+    "Volt": preload("res://assets/sprites/volt.svg")
+}
+var enemy_sprite = preload("res://assets/sprites/slime.svg")
 
 func setup() -> void:
     rng.randomize()
@@ -115,17 +122,14 @@ func _draw() -> void:
     draw_arc(Vector2(640,410), 245, 0, TAU, 96, Color("#2a6b87"), 3)
 
     for e in enemies:
-        draw_circle(e.pos, 25, Color("#e75b72"))
-        draw_circle(e.pos, 15, Color("#3a1020"))
+        var enemy_frame := int(floor(time * 6.0)) % 4
+        draw_texture_rect_region(enemy_sprite, Rect2(e.pos - Vector2(32,32), Vector2(64,64)), Rect2(enemy_frame * 64, 0, 64, 64))
         draw_rect(Rect2(e.pos + Vector2(-25,-38), Vector2(50,5)), Color("#25101a"))
         draw_rect(Rect2(e.pos + Vector2(-25,-38), Vector2(50*clamp(e.hp/100.0,0,1),5)), Color("#ff7d8f"))
 
     var c := CharacterDB.get_character(active_character)
-    var walk := sin(time*10.0) * 5.0
-    draw_circle(player_pos + Vector2(0,walk), 29, c.color)
-    draw_circle(player_pos + Vector2(0,walk), 20, Color("#101424"))
-    draw_line(player_pos + Vector2(-12,10+walk), player_pos + Vector2(-12,28+walk+sin(time*10)*6), c.color, 6)
-    draw_line(player_pos + Vector2(12,10+walk), player_pos + Vector2(12,28+walk-sin(time*10)*6), c.color, 6)
+    var frame := int(floor(time * 8.0)) % 4
+    draw_texture_rect_region(character_sprites[active_character], Rect2(player_pos - Vector2(48,48), Vector2(96,96)), Rect2(frame * 96, 0, 96, 96))
     if attack_flash > 0:
         draw_arc(player_pos, 85 + (1.0-attack_flash)*25, -0.8, 0.8, 32, c.color, 8)
     if skill_flash > 0:
