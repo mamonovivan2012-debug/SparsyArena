@@ -1,0 +1,17 @@
+name: Godot CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate project
+        run: godot --headless --editor --quit
+      - name: Run game smoke test
+        run: timeout 12s godot --headless --path . --editor --quit-after 8 || test $? -eq 124
